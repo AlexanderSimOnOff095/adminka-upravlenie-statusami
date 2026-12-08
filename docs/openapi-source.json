@@ -1,0 +1,2139 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Generated server url"
+    }
+  ],
+  "tags": [
+    {
+      "name": "DOSSIER STATUS SERVICE",
+      "description": "Управление справочником статусов Dossier"
+    },
+    {
+      "name": "DOSSIER STATE SERVICE",
+      "description": "Управление состояниями сущностей"
+    },
+    {
+      "name": "STATUS TRANSITION SERVICE",
+      "description": "Управление справочником переходов статусов"
+    },
+    {
+      "name": "STATUS CHANGE SERVICE",
+      "description": "Управление статусами сущностей"
+    }
+  ],
+  "paths": {
+    "/api/transitions/{id}": {
+      "get": {
+        "tags": [
+          "STATUS TRANSITION SERVICE"
+        ],
+        "summary": "Получить правило перехода",
+        "operationId": "getTransitionById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Правило найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusTransitionDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Правило не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "STATUS TRANSITION SERVICE"
+        ],
+        "summary": "Обновить правило перехода",
+        "description": "Изменяет параметры существующего правила перехода.",
+        "operationId": "updateTransition",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusTransitionCreateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Правило обновлено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusTransitionDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверные данные",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Правило не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Правило уже существует",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "STATUS TRANSITION SERVICE"
+        ],
+        "summary": "Удалить правило перехода",
+        "description": "Удаляет правило перехода из базы данных.",
+        "operationId": "deleteTransition",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Правило удалено"
+          },
+          "400": {
+            "description": "Неверные данные",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Правило не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Правило уже существует",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/status-transitions/{id}": {
+      "get": {
+        "tags": [
+          "STATUS TRANSITION SERVICE"
+        ],
+        "summary": "Получить правило перехода",
+        "operationId": "getTransitionById_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Правило найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusTransitionDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Правило не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "STATUS TRANSITION SERVICE"
+        ],
+        "summary": "Обновить правило перехода",
+        "description": "Изменяет параметры существующего правила перехода.",
+        "operationId": "updateTransition_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusTransitionCreateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Правило обновлено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusTransitionDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверные данные",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Правило не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Правило уже существует",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "STATUS TRANSITION SERVICE"
+        ],
+        "summary": "Удалить правило перехода",
+        "description": "Удаляет правило перехода из базы данных.",
+        "operationId": "deleteTransition_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Правило удалено"
+          },
+          "400": {
+            "description": "Неверные данные",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Правило не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Правило уже существует",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dossier-states/{id}": {
+      "get": {
+        "tags": [
+          "DOSSIER STATE SERVICE"
+        ],
+        "summary": "Получить состояние Dossier+",
+        "operationId": "getStateById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Состояние найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DossierStatusConfigDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Состояние не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "DOSSIER STATE SERVICE"
+        ],
+        "summary": "Обновить состояние Dossier+",
+        "operationId": "updateState",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DossierStatusConfigCreateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Состояние обновлено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DossierStatusConfigDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Состояние не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Код состояния уже существует",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "DOSSIER STATE SERVICE"
+        ],
+        "summary": "Удалить состояние Dossier+",
+        "operationId": "deleteState",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Состояние удалено"
+          },
+          "404": {
+            "description": "Состояние не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/status-transitions": {
+      "get": {
+        "tags": [
+          "STATUS TRANSITION SERVICE"
+        ],
+        "summary": "Получить правила перехода",
+        "description": "Возвращает правило перехода по его идентификатору.",
+        "operationId": "getAllTransitions",
+        "responses": {
+          "200": {
+            "description": "Правило успешно создано",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StatusTransitionDto"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Правило не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "STATUS TRANSITION SERVICE"
+        ],
+        "summary": "Создать правило перехода",
+        "description": "Регистрирует допустимый переход из входящего статуса в целевой для типа заявки.",
+        "operationId": "createTransition",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusTransitionCreateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Правило успешно создано",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusTransitionDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверные данные",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Правило уже существует",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transitions": {
+      "get": {
+        "tags": [
+          "STATUS TRANSITION SERVICE"
+        ],
+        "summary": "Получить правила перехода",
+        "description": "Возвращает правило перехода по его идентификатору.",
+        "operationId": "getAllTransitions_1",
+        "responses": {
+          "200": {
+            "description": "Правило успешно создано",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StatusTransitionDto"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Правило не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "STATUS TRANSITION SERVICE"
+        ],
+        "summary": "Создать правило перехода",
+        "description": "Регистрирует допустимый переход из входящего статуса в целевой для типа заявки.",
+        "operationId": "createTransition_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusTransitionCreateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Правило успешно создано",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusTransitionDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверные данные",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Правило уже существует",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/status-change": {
+      "post": {
+        "tags": [
+          "STATUS CHANGE SERVICE"
+        ],
+        "summary": "Отправить запрос на смену статуса",
+        "description": "Отправляет запрос в Kafka для смены статуса сущности.",
+        "operationId": "send",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusChangeRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Запрос успешно отправлен"
+          },
+          "400": {
+            "description": "Неверные данные (ошибки валидации)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incoming-mess-apps/{id}/status": {
+      "post": {
+        "tags": [
+          "STATUS CHANGE SERVICE"
+        ],
+        "summary": "Изменить статус сохраненного MessApp",
+        "description": "Выполняет ручной или автоматический переход состояния MessApp.",
+        "operationId": "changeStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncomingMessAppStatusRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Состояние изменено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusChangeResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "MessApp или переход не найдены",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dossier-states": {
+      "get": {
+        "tags": [
+          "DOSSIER STATE SERVICE"
+        ],
+        "summary": "Получить все состояния Dossier+",
+        "operationId": "getAllStates",
+        "responses": {
+          "200": {
+            "description": "Список состояний получен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DossierStatusConfigDto"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "DOSSIER STATE SERVICE"
+        ],
+        "summary": "Создать состояние Dossier+",
+        "operationId": "createState",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DossierStatusConfigCreateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Состояние создано",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DossierStatusConfigDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Код состояния уже существует",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incoming-mess-apps/{id}/transitions": {
+      "get": {
+        "tags": [
+          "STATUS CHANGE SERVICE"
+        ],
+        "summary": "Получить доступные переходы обращения",
+        "operationId": "getAvailableTransitions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Список доступных переходов получен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AvailableTransitionDto"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "MessApp не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dossier-status": {
+      "get": {
+        "tags": [
+          "DOSSIER STATUS SERVICE"
+        ],
+        "summary": "Получить все статусы досье",
+        "operationId": "getAllStatuses",
+        "responses": {
+          "200": {
+            "description": "Список получен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DossierStatusDto"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dossier-status/{id}": {
+      "get": {
+        "tags": [
+          "DOSSIER STATUS SERVICE"
+        ],
+        "summary": "Получить статус досье по ID",
+        "operationId": "getStatusById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Статус найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DossierStatusDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Статус не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Серверная ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "DTO для ошибок ответов",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "HTTP статус ошибки"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Краткое описание типа ошибки"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Подробное описание ошибки"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EapoMessAppActivityDto": {
+        "type": "object",
+        "description": "Активность карточки сообщения/заявки (MessApp)",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Идентификатор активности"
+          },
+          "type": {
+            "$ref": "#/components/schemas/EapoMessAppActivityType",
+            "description": "Тип активности"
+          },
+          "priority": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Приоритет активности (используется для сортировки)"
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание активности"
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Срок"
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата-время формирования активности"
+          },
+          "possibleResponses": {
+            "type": "array",
+            "description": "Возможные ответы — коды обращений U2E",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "priority",
+          "type"
+        ]
+      },
+      "EapoMessAppActivityType": {
+        "type": "string",
+        "description": "Тип активности карточки сообщения/заявки (MessApp)",
+        "enum": [
+          "WARNING",
+          "PAYMENT_EXPECTED",
+          "SUCCESS",
+          "INFO"
+        ]
+      },
+      "StatusTransitionCreateDto": {
+        "type": "object",
+        "properties": {
+          "messAppType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dossierStateOldId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dossierStateNewId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "activities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EapoMessAppActivityDto"
+            }
+          }
+        },
+        "required": [
+          "dossierStateNewId",
+          "messAppType"
+        ]
+      },
+      "StatusTransitionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "messAppType": {
+            "type": "string"
+          },
+          "dossierStateOldId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dossierStateNewId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "activities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EapoMessAppActivityDto"
+            }
+          }
+        }
+      },
+      "ApplicationStatus": {
+        "type": "string",
+        "description": "Перечисление статусов заявки и патента",
+        "enum": [
+          "DRAFT",
+          "AWAITING_SEND",
+          "SENDED",
+          "UNDER_REVIEW",
+          "REJECTED",
+          "NEEDS_REVISION",
+          "PUBLISHED",
+          "REVOKED",
+          "PATENT_ACTIVE",
+          "PATENT_RESTORABLE",
+          "PATENT_INACTIVE"
+        ]
+      },
+      "DossierStatusConfigCreateDto": {
+        "type": "object",
+        "description": "Настройка статуса досье",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Уникальный код состояния Dossier+",
+            "example": "DS_0001"
+          },
+          "name": {
+            "type": "string",
+            "description": "Наименование состояния Dossier+",
+            "example": "На доработке"
+          },
+          "cabStatus": {
+            "$ref": "#/components/schemas/ApplicationStatus",
+            "description": "Статус сущности в CAB",
+            "example": "NEEDS_REVISION"
+          }
+        },
+        "required": [
+          "cabStatus",
+          "code",
+          "name"
+        ]
+      },
+      "DossierStatusConfigDto": {
+        "type": "object",
+        "description": "Настройка статуса досье",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Идентификатор настройки",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "code": {
+            "type": "string",
+            "description": "Уникальный код состояния Dossier+",
+            "example": "DS_0001"
+          },
+          "name": {
+            "type": "string",
+            "description": "Наименование состояния Dossier+",
+            "example": "На доработке"
+          },
+          "cabStatus": {
+            "$ref": "#/components/schemas/ApplicationStatus",
+            "description": "Статус сущности в CAB",
+            "example": "NEEDS_REVISION"
+          },
+          "dossierStatus": {
+            "type": "string"
+          },
+          "dossierStatusCode": {
+            "type": "string"
+          }
+        }
+      },
+      "StatusChangeRequestDto": {
+        "type": "object",
+        "description": "Данные запроса для смены статуса сущности (заявки, обращения и др.)",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Идентификатор запроса"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Идентификатор сущности"
+          },
+          "messAppKind": {
+            "type": "string",
+            "description": "Тип сущности",
+            "enum": [
+              "APPLICATION",
+              "MESSAGE_U2E",
+              "MESSAGE_E2U"
+            ]
+          },
+          "applicationType": {
+            "type": "string",
+            "description": "Тип заявки",
+            "enum": [
+              "EA_INVENTION_APPLICATION",
+              "NATIONAL_INVENTION_APPLICATION",
+              "PCT_APPLICATION",
+              "PCT_APPLICATION_REGIONAL_PHASE",
+              "PATENT_SEARCH_APPLICATION",
+              "PHARM_REGISTRY_APPLICATION",
+              "EA_DESIGN_APPLICATION",
+              "NATIONAL_DESIGN_APPLICATION"
+            ]
+          },
+          "system": {
+            "type": "string",
+            "description": "Подсистема",
+            "enum": [
+              "PUB",
+              "CAB",
+              "DOSSIER"
+            ]
+          },
+          "messAppNumber": {
+            "type": "string",
+            "description": "Номер заявки"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ApplicationStatus",
+            "description": "Текущий статус сущности"
+          }
+        }
+      },
+      "IncomingMessAppStatusRequestDto": {
+        "type": "object",
+        "properties": {
+          "transitionId": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "StatusChangeResponseDto": {
+        "type": "object",
+        "description": "Данные запроса для смены статуса сущности (заявки, обращения и др.)",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Идентификатор запроса"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Идентификатор сущности"
+          },
+          "messAppKind": {
+            "type": "string",
+            "description": "Тип сущности",
+            "enum": [
+              "APPLICATION",
+              "MESSAGE_U2E",
+              "MESSAGE_E2U"
+            ]
+          },
+          "applicationType": {
+            "type": "string",
+            "description": "Тип заявки",
+            "enum": [
+              "EA_INVENTION_APPLICATION",
+              "NATIONAL_INVENTION_APPLICATION",
+              "PCT_APPLICATION",
+              "PCT_APPLICATION_REGIONAL_PHASE",
+              "PATENT_SEARCH_APPLICATION",
+              "PHARM_REGISTRY_APPLICATION",
+              "EA_DESIGN_APPLICATION",
+              "NATIONAL_DESIGN_APPLICATION"
+            ]
+          },
+          "system": {
+            "type": "string",
+            "description": "Подсистема",
+            "enum": [
+              "PUB",
+              "CAB",
+              "DOSSIER"
+            ]
+          },
+          "applicationNumber": {
+            "type": "string",
+            "description": "Номер заявки"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ApplicationStatus",
+            "description": "Текущий статус сущности"
+          },
+          "dossierState": {
+            "type": "string",
+            "description": "Статус досье"
+          },
+          "usesActivities": {
+            "type": "array",
+            "description": "Список активностей",
+            "items": {
+              "$ref": "#/components/schemas/EapoMessAppActivityDto"
+            }
+          }
+        }
+      },
+      "AvailableTransitionDto": {
+        "type": "object",
+        "properties": {
+          "transitionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fromDossierState": {
+            "type": "string"
+          },
+          "toDossierState": {
+            "type": "string"
+          },
+          "toDossierStateName": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "DossierStatusDto": {
+        "type": "object",
+        "description": "Статус досье",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Идентификатор",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "dossierStatus": {
+            "type": "string",
+            "description": "Наименование статуса досье",
+            "example": "operation-1"
+          },
+          "dossierStatusCode": {
+            "type": "string",
+            "description": "Уникальный код статуса досье",
+            "example": "UG254L"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ApplicationStatus",
+            "description": "Статуса",
+            "example": "DRAFT"
+          },
+          "applicationType": {
+            "type": "string",
+            "description": "Тип заявки",
+            "enum": [
+              "EA_INVENTION_APPLICATION",
+              "NATIONAL_INVENTION_APPLICATION",
+              "PCT_APPLICATION",
+              "PCT_APPLICATION_REGIONAL_PHASE",
+              "PATENT_SEARCH_APPLICATION",
+              "PHARM_REGISTRY_APPLICATION",
+              "EA_DESIGN_APPLICATION",
+              "NATIONAL_DESIGN_APPLICATION"
+            ],
+            "example": "PHARM_REGISTRY_APPLICATION"
+          },
+          "messAppKind": {
+            "type": "string",
+            "description": "Тип сущности",
+            "enum": [
+              "APPLICATION",
+              "MESSAGE_U2E",
+              "MESSAGE_E2U"
+            ],
+            "example": "APPLICATION"
+          },
+          "usesActivities": {
+            "type": "array",
+            "description": "Список активностей, устанавливаемых при переходе на статус",
+            "items": {
+              "$ref": "#/components/schemas/EapoMessAppActivityDto"
+            }
+          }
+        },
+        "required": [
+          "messAppKind"
+        ]
+      },
+      "ErrorResponse": {
+        "description": "DTO для ошибок ответов",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "HTTP статус ошибки"
+          },
+          "error": {
+            "type": "string",
+            "description": "Краткое описание типа ошибки"
+          },
+          "message": {
+            "type": "string",
+            "description": "Подробное описание ошибки"
+          }
+        }
+      }
+    }
+  }
+}
